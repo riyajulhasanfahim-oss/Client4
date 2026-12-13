@@ -16,6 +16,7 @@ import {
   Language,
   SHOWROOM_INFO,
 } from '../data/showroomData';
+import { BrandLogo } from './BrandLogo';
 
 export type InquiryMode = 'visit' | 'preorder' | 'tradein';
 
@@ -127,7 +128,10 @@ export function AboutAndContact({
           {/* Left: Verified Showroom Profile & Direct Channels */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="text-xs sm:text-sm font-medium text-[#9E1B24] mb-2">{tAbout.kicker}</p>
+              <div className="flex items-center gap-3 mb-3">
+                <BrandLogo size="md" ring="light" />
+                <p className="text-xs sm:text-sm font-medium text-[#9E1B24]">{tAbout.kicker}</p>
+              </div>
               <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#111317] text-balance">
                 {tAbout.title}
               </h2>
@@ -236,7 +240,10 @@ export function AboutAndContact({
           >
             {submittedRef ? (
               <div className="my-auto py-8 text-center max-w-md mx-auto">
-                <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto" />
+                <div className="relative inline-flex items-center justify-center">
+                  <BrandLogo size="lg" ring="light" />
+                  <CheckCircle2 className="w-6 h-6 text-emerald-700 bg-white rounded-full absolute -bottom-1 -right-1" />
+                </div>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-[#111317]">
                   {tContact.confirmedTitle}
                 </h3>

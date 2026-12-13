@@ -8,6 +8,7 @@ import {
   formatBdt,
   formatBdtLakh,
 } from '../data/showroomData';
+import { BrandLogo } from './BrandLogo';
 
 interface VehicleDetailModalProps {
   vehicle: Vehicle | null;
@@ -201,13 +202,16 @@ export function VehicleDetailModal({
                     mobileTab === 'specs' ? 'block' : 'hidden lg:block'
                   } bg-white border border-[#E4E4E0] rounded-xl p-5`}
                 >
-                  <div className="flex items-center gap-2 text-sm font-semibold text-[#111317]">
-                    <ShieldCheck className="w-4 h-4 text-[#9E1B24] shrink-0" />
-                    <span>
-                      {lang === 'bn'
-                        ? 'জাপান অকশন ভেরিফিকেশন রিপোর্ট'
-                        : 'Verified Japanese Auction Record'}
-                    </span>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#111317]">
+                      <ShieldCheck className="w-4 h-4 text-[#9E1B24] shrink-0" />
+                      <span>
+                        {lang === 'bn'
+                          ? 'জাপান অকশন ভেরিফিকেশন রিপোর্ট'
+                          : 'Verified Japanese Auction Record'}
+                      </span>
+                    </div>
+                    <BrandLogo size="sm" ring="light" />
                   </div>
 
                   <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">

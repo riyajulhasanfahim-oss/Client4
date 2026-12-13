@@ -11,6 +11,7 @@ import {
   formatBdt,
   formatBdtLakh,
 } from '../data/showroomData';
+import { BrandLogo } from './BrandLogo';
 
 interface InventorySectionProps {
   lang: Language;
@@ -314,10 +315,13 @@ export function InventorySection({
             {/* Intentional Typographic 6th Card: Direct Japan Pre-Order */}
             <div className="flex flex-col justify-between bg-[#0D0F12] text-white border border-[#232730] rounded-2xl p-6 sm:p-7">
               <div>
-                <p className="text-xs font-medium text-[#D65A63] tracking-wide">
-                  {t.preorderCardKicker}
-                </p>
-                <h3 className="mt-2.5 font-display text-2xl font-semibold tracking-tight text-white text-balance leading-snug">
+                <div className="flex items-center gap-3 mb-4">
+                  <BrandLogo size="sm" ring="crimson" />
+                  <p className="text-xs font-medium text-[#D65A63] tracking-wide">
+                    {t.preorderCardKicker}
+                  </p>
+                </div>
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-white text-balance leading-snug">
                   {t.preorderCardTitle}
                 </h3>
                 <p className="mt-3.5 text-sm text-neutral-300 leading-relaxed">

@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AboutAndContact, InquiryMode } from './components/AboutAndContact';
+import { BrandIntroSplash } from './components/BrandIntroSplash';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { InventorySection } from './components/InventorySection';
@@ -18,6 +19,7 @@ const SAVED_STORAGE_KEY = 'classic_autos_bd_shortlist';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
+  const [showIntro, setShowIntro] = useState(true);
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [emiVehicle, setEmiVehicle] = useState<Vehicle | null>(null);
   const [savedIds, setSavedIds] = useState<string[]>(() => {
@@ -40,6 +42,15 @@ export default function App() {
       // ignore storage errors
     }
   }, [savedIds]);
+
+  const handleIntroFinish = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setShowIntro(true);
+  }, []);
 
   const handleToggleSave = (id: string) => {
     setSavedIds((prev) =>
@@ -88,6 +99,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#111317]">
+      <BrandIntroSplash
+        visible={showIntro}
+        lang={lang}
+        onFinish={handleIntroFinish}
+      />
+
       <Navbar lang={lang} onBookVisit={handleBookVisit} />
 
       <main className="flex-1">
@@ -95,6 +112,7 @@ export default function App() {
           lang={lang}
           onLanguageChange={setLang}
           onPreorderClick={handleRequestPreorder}
+          onSelectVehicle={setSelectedVehicle}
         />
 
         <InventorySection
@@ -120,7 +138,7 @@ export default function App() {
         />
       </main>
 
-      <Footer lang={lang} />
+      <Footer lang={lang} onReplayIntro={handleReplayIntro} />
 
       <MobileBottomBar
         lang={lang}

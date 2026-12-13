@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ExternalLink, Menu, Phone, X } from 'lucide-react';
 import { COPY, Language, SHOWROOM_INFO } from '../data/showroomData';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   lang: Language;
@@ -29,12 +30,13 @@ export function Navbar({ lang, onBookVisit }: NavbarProps) {
     <header className="sticky top-0 z-40 bg-[#0D0F12]/95 backdrop-blur-md border-b border-white/10">
       {/* Compact 52px on mobile (staying within 15% aggregate sticky cap with bottom dock), 64px on desktop */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[52px] md:h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element Brand Wordmark */}
+        {/* Zone 1: Brand Mark + Wordmark (single link element) */}
         <a
           href="#top"
-          className="font-display text-base sm:text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-white/90 transition-colors"
+          className="inline-flex items-center gap-2.5 font-display text-base sm:text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-white/90 transition-colors"
         >
-          {SHOWROOM_INFO.brandName}
+          <BrandLogo size="sm" ring="dark" />
+          <span>{SHOWROOM_INFO.brandName}</span>
         </a>
 
         {/* Zone 2: 5 clean single-line navigation links */}

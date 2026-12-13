@@ -1,44 +1,72 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, ExternalLink, MapPin, Phone } from 'lucide-react';
-import { COPY, Language, SHOWROOM_INFO } from '../data/showroomData';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  MapPin,
+  Phone,
+} from 'lucide-react';
+import {
+  COPY,
+  Language,
+  SHOWROOM_INFO,
+  VEHICLES,
+  Vehicle,
+  formatBdt,
+  formatBdtLakh,
+} from '../data/showroomData';
+import { BrandLogo } from './BrandLogo';
 
 interface HeroProps {
   lang: Language;
   onLanguageChange: (lang: Language) => void;
   onPreorderClick: () => void;
+  onSelectVehicle: (vehicle: Vehicle) => void;
 }
 
-export function Hero({ lang, onLanguageChange, onPreorderClick }: HeroProps) {
-  const [imageError, setImageError] = useState(false);
+export function Hero({
+  lang,
+  onLanguageChange,
+  onPreorderClick,
+  onSelectVehicle,
+}: HeroProps) {
+  const [bgError, setBgError] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const t = COPY[lang].hero;
 
-  const keyHighlights =
-    lang === 'bn'
-      ? [
-          { value: 'Grade 4.5–5.0', label: 'ভেরিফায়েড জাপান অকশন স্টক' },
-          { value: '৪৫–৬০ দিন', label: 'সরাসরি জাপান প্রি-অর্ডার ডেলিভারি' },
-          { value: 'সর্বোচ্চ ৭০%', label: 'ব্যাংক অটো লোন প্রসেসিং সুবিধা' },
-          { value: '১০০% আসল', label: 'চেসিস ও মাইলেজ যাচাই নিশ্চয়তা' },
-        ]
-      : [
-          { value: 'Grade 4.5–5.0', label: 'Verified Japan Auction Stock' },
-          { value: '45–60 Days', label: 'Direct Japan Pre-Order Delivery' },
-          { value: 'Up to 70%', label: 'Bank Auto Financing Support' },
-          { value: '100% True', label: 'Chassis & Mileage Verification' },
-        ];
+  const activeCar = VEHICLES[activeIndex];
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % VEHICLES.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + VEHICLES.length) % VEHICLES.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % VEHICLES.length);
+  };
 
   return (
     <section id="top" className="relative bg-[#0D0F12] text-white overflow-hidden">
-      {/* Main Architectural Hero Canvas */}
-      <div className="relative min-h-[500px] sm:min-h-[580px] lg:min-h-[650px] flex items-end">
-        {!imageError ? (
+      {/* Architectural Showroom Backdrop with Visible Glass & Parked Luxury Cars Behind */}
+      <div className="relative">
+        {!bgError ? (
           <img
             src={SHOWROOM_INFO.heroImage}
-            alt="Classic Autos BD architectural luxury vehicle showroom at twilight"
+            alt="Classic Autos BD luxury automotive showroom floor with parked vehicles"
             referrerPolicy="no-referrer"
-            onError={() => setImageError(true)}
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            onError={() => setBgError(true)}
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-55 sm:opacity-65"
           />
         ) : (
           <div
@@ -47,108 +75,265 @@ export function Hero({ lang, onLanguageChange, onPreorderClick }: HeroProps) {
           />
         )}
 
-        {/* Measured multi-layer contrast scrim for outdoor mobile daylight legibility */}
+        {/* Sculpted architectural scrim: keeps the showroom & background cars visibly illuminated while preserving >7:1 text contrast */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0D0F12]/95 via-[#0D0F12]/70 to-[#0D0F12]/30"
+          className="absolute inset-0 bg-gradient-to-r from-[#0D0F12]/90 via-[#0D0F12]/62 to-[#0D0F12]/48"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0D0F12] via-[#0D0F12]/40 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#0D0F12] via-[#0D0F12]/25 to-[#0D0F12]/50"
         />
 
-        {/* Hero Copy Overlay */}
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-12 sm:pb-16 lg:pb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-2xl"
-          >
-            {/* Mobile-accessible Language Switcher right in hero utility row on mobile, and bottom bar on desktop */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <p className="text-xs sm:text-sm font-medium text-neutral-300 tracking-wide">
-                {t.locationTag}
+        {/* Above-the-Fold Showroom Stage Grid (Fits First Viewport Without Scrolling) */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center">
+            {/* Left Column: Official CA Brand Crest, Headline & Actions */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-5"
+            >
+              <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <BrandLogo size="md" ring="crimson" className="shadow-lg shadow-black/50" />
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-semibold text-white tracking-wide truncate">
+                      {SHOWROOM_INFO.brandName}
+                    </p>
+                    <p className="text-xs text-neutral-300 truncate">{t.locationTag}</p>
+                  </div>
+                </div>
+
+                {/* Compact Mobile Language Switch */}
+                <div className="sm:hidden inline-flex items-center gap-0.5 p-0.5 bg-black/45 border border-white/15 rounded-lg backdrop-blur-md shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onLanguageChange('en')}
+                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                      lang === 'en' ? 'bg-white text-[#111317]' : 'text-neutral-200'
+                    }`}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onLanguageChange('bn')}
+                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                      lang === 'bn' ? 'bg-white text-[#111317]' : 'text-neutral-200'
+                    }`}
+                  >
+                    বাংলা
+                  </button>
+                </div>
+              </div>
+
+              <h1
+                className="font-display font-semibold text-white tracking-tight text-balance leading-[1.1]"
+                style={{ fontSize: 'clamp(1.65rem, 3.6vw, 3.25rem)' }}
+              >
+                {t.headline}
+              </h1>
+
+              <p className="hidden sm:block mt-3.5 text-sm sm:text-base text-neutral-200 leading-relaxed max-w-lg tracking-[0.01em]">
+                {t.subheadline}
               </p>
 
-              <div className="sm:hidden inline-flex items-center gap-0.5 p-0.5 bg-white/10 border border-white/15 rounded-lg backdrop-blur-xs">
+              <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <a
+                  href="#inventory"
+                  className="min-h-[44px] sm:min-h-[46px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white bg-[#9E1B24] hover:bg-[#7F151C] active:scale-[0.98] rounded-lg sm:rounded-md transition-all duration-150 whitespace-nowrap shrink-0"
+                >
+                  <span>{t.primaryCta}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
                 <button
                   type="button"
-                  onClick={() => onLanguageChange('en')}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                    lang === 'en' ? 'bg-white text-[#111317]' : 'text-neutral-200'
-                  }`}
+                  onClick={onPreorderClick}
+                  className="min-h-[44px] sm:min-h-[46px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium text-neutral-100 hover:text-white bg-black/35 backdrop-blur-xs border border-white/25 hover:border-white/50 active:scale-[0.98] rounded-lg sm:rounded-md transition-all duration-150 whitespace-nowrap shrink-0"
                 >
-                  EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onLanguageChange('bn')}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                    lang === 'bn' ? 'bg-white text-[#111317]' : 'text-neutral-200'
-                  }`}
-                >
-                  বাংলা
+                  {t.secondaryCta}
                 </button>
               </div>
-            </div>
+            </motion.div>
 
-            <h1
-              className="font-display font-semibold text-white tracking-tight text-balance leading-[1.08]"
-              style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.75rem)' }}
+            {/* Right Column: Live Interactive Showroom Floor — Browse Cars Immediately Without Scrolling */}
+            <div
+              className="lg:col-span-7"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={() => setIsPaused(true)}
             >
-              {t.headline}
-            </h1>
+              <div className="bg-[#111419]/88 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
+                {/* Showroom Floor Top Bar */}
+                <div className="px-4 sm:px-5 py-3 border-b border-white/10 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs text-neutral-300 min-w-0">
+                    <span className="font-semibold text-white whitespace-nowrap">
+                      {lang === 'bn' ? 'লাইভ শোরুম ফ্লোর' : 'Showroom Floor'}
+                    </span>
+                    <span aria-hidden="true" className="text-white/30">
+                      ·
+                    </span>
+                    <span className="font-mono tabular-nums text-neutral-300 whitespace-nowrap">
+                      0{activeIndex + 1} / 0{VEHICLES.length}
+                    </span>
+                    <span aria-hidden="true" className="hidden sm:inline text-white/30">
+                      ·
+                    </span>
+                    <span className="hidden sm:inline text-neutral-400 truncate">
+                      {activeCar.availability[lang]}
+                    </span>
+                  </div>
 
-            <p className="mt-4 sm:mt-5 text-sm sm:text-lg text-neutral-200 leading-relaxed max-w-xl tracking-[0.01em]">
-              {t.subheadline}
-            </p>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Previous showroom vehicle"
+                      className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition-colors"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Next showroom vehicle"
+                      className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition-colors"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
 
-            {/* Touch-ergonomic full-width mobile CTAs, inline on sm+ */}
-            <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-              <a
-                href="#inventory"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold text-white bg-[#9E1B24] hover:bg-[#7F151C] active:scale-[0.98] rounded-lg sm:rounded-md transition-all duration-150 whitespace-nowrap shrink-0"
-              >
-                <span>{t.primaryCta}</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
+                {/* Active Vehicle Spotlight Stage */}
+                <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
+                  <button
+                    type="button"
+                    onClick={() => onSelectVehicle(activeCar)}
+                    aria-label={`Inspect ${activeCar.year} ${activeCar.make} ${activeCar.model}`}
+                    className="sm:col-span-7 relative aspect-[16/10] sm:aspect-[4/3] w-full bg-[#1C2027] overflow-hidden text-left group"
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={activeCar.id}
+                        src={activeCar.image}
+                        alt={activeCar.imageAlt}
+                        referrerPolicy="no-referrer"
+                        initial={{ opacity: 0, scale: 1.03 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.99 }}
+                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    </AnimatePresence>
+                  </button>
 
-              <button
-                type="button"
-                onClick={onPreorderClick}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium text-neutral-100 hover:text-white bg-white/5 sm:bg-transparent border border-white/25 hover:border-white/50 active:scale-[0.98] rounded-lg sm:rounded-md transition-all duration-150 whitespace-nowrap shrink-0"
-              >
-                {t.secondaryCta}
-              </button>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+                  {/* Contiguous Active Vehicle Specs & Instant Inspect CTA */}
+                  <div className="sm:col-span-5 p-4 sm:p-5 flex flex-col justify-between gap-4 border-t sm:border-t-0 sm:border-l border-white/10">
+                    <div>
+                      <p className="text-xs text-neutral-400 font-medium">
+                        {activeCar.year} · {activeCar.fuel} ·{' '}
+                        <span className="font-mono tabular-nums text-neutral-200">
+                          Grade {activeCar.auctionGrade}/{activeCar.interiorGrade}
+                        </span>
+                      </p>
 
-      {/* Architectural 4-Column Proof & Key Specs Strip (2x2 on mobile, 4-col on desktop) */}
-      <div className="relative z-10 border-t border-white/10 bg-[#12151A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
-            {keyHighlights.map((item, idx) => (
-              <div
-                key={item.value}
-                className={`py-4 sm:py-5 ${idx % 2 === 1 ? 'pl-4 sm:pl-6 lg:pl-6' : 'pr-4 sm:pr-6'} ${
-                  idx > 0 ? 'lg:pl-6' : 'lg:pl-0'
-                }`}
-              >
-                <dt className="font-mono text-base sm:text-lg font-semibold text-white tabular-nums">
-                  {item.value}
-                </dt>
-                <dd className="mt-1 text-xs text-neutral-400 leading-snug">{item.label}</dd>
+                      <h2 className="mt-1.5 font-display text-lg sm:text-xl font-semibold text-white tracking-tight leading-snug">
+                        {activeCar.make} {activeCar.model}
+                      </h2>
+                      <p className="text-xs text-neutral-400 mt-0.5">{activeCar.trim}</p>
+
+                      <dl className="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                          <dt className="text-neutral-400">Engine</dt>
+                          <dd className="mt-0.5 font-mono text-neutral-100 tabular-nums">
+                            {activeCar.engineCc} cc
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-neutral-400">Mileage</dt>
+                          <dd className="mt-0.5 font-mono text-neutral-100 tabular-nums">
+                            {activeCar.mileageKm.toLocaleString()} km
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    <div className="pt-3.5 border-t border-white/10">
+                      <p className="font-mono text-lg sm:text-xl font-semibold text-white tabular-nums leading-none">
+                        {formatBdt(activeCar.priceBdt)}
+                      </p>
+                      <p className="mt-1 text-[11px] text-neutral-400 tabular-nums">
+                        {formatBdtLakh(activeCar.priceBdt, lang)}
+                      </p>
+
+                      <button
+                        type="button"
+                        onClick={() => onSelectVehicle(activeCar)}
+                        className="mt-3.5 w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#9E1B24] hover:bg-[#7F151C] active:scale-[0.98] rounded-lg transition-all whitespace-nowrap"
+                      >
+                        <span>{lang === 'bn' ? 'গাড়িটি বিস্তারিত দেখুন' : 'Inspect Vehicle'}</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Instant 5-Car Showroom Thumbnail Selector Strip (Tap Any Car Immediately!) */}
+                <div className="p-2.5 sm:p-3 bg-[#0A0C0F]/80 border-t border-white/10">
+                  <div
+                    role="tablist"
+                    aria-label="Select featured showroom vehicle"
+                    className="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x"
+                  >
+                    {VEHICLES.map((car, index) => {
+                      const isActive = index === activeIndex;
+                      return (
+                        <button
+                          key={car.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => {
+                            setIsPaused(true);
+                            setActiveIndex(index);
+                          }}
+                          className={`snap-start min-w-[132px] sm:min-w-0 sm:flex-1 flex items-center gap-2.5 p-1.5 rounded-xl border text-left transition-all duration-150 shrink-0 ${
+                            isActive
+                              ? 'bg-white/12 border-[#9E1B24] text-white'
+                              : 'bg-white/[0.03] border-white/10 text-neutral-400 hover:bg-white/[0.07] hover:text-neutral-200'
+                          }`}
+                        >
+                          <img
+                            src={car.image}
+                            alt=""
+                            aria-hidden="true"
+                            referrerPolicy="no-referrer"
+                            className="w-11 h-8 rounded-md object-cover shrink-0 bg-[#1C2027]"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-semibold truncate text-inherit leading-tight">
+                              {car.model}
+                            </p>
+                            <p className="text-[10px] font-mono tabular-nums text-neutral-400 truncate mt-0.5">
+                              {car.year} · {car.auctionGrade}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
-            ))}
-          </dl>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Showroom Location & Language Utility Bar */}
-      <div className="relative z-10 border-t border-white/10 bg-[#0D0F12]">
+      {/* Showroom Location, Hotline & Language Utility Bar */}
+      <div className="relative z-10 border-t border-white/10 bg-[#0A0C0F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-xs sm:text-sm text-neutral-300">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="inline-flex items-center gap-2 text-neutral-200">

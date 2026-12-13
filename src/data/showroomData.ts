@@ -49,6 +49,7 @@ export interface ClientStory {
 
 export const SHOWROOM_INFO = {
   brandName: 'Classic Autos BD',
+  logoImage: '/assets/aistudio/FB_IMG_1797139541077_ae75bb87.jpg',
   facebookUrl: 'https://www.facebook.com/bdclassicautos',
   facebookHandle: 'facebook.com/bdclassicautos',
   phoneDisplay: '+880 1958-369636',

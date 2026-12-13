@@ -1,11 +1,13 @@
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, RotateCcw } from 'lucide-react';
 import { COPY, Language, SHOWROOM_INFO } from '../data/showroomData';
+import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
   lang: Language;
+  onReplayIntro: () => void;
 }
 
-export function Footer({ lang }: FooterProps) {
+export function Footer({ lang, onReplayIntro }: FooterProps) {
   const tNav = COPY[lang].nav;
   const tFooter = COPY[lang].footer;
 
@@ -16,9 +18,10 @@ export function Footer({ lang }: FooterProps) {
           <div className="md:col-span-5">
             <a
               href="#top"
-              className="font-display text-lg font-semibold text-white tracking-tight"
+              className="inline-flex items-center gap-3 font-display text-lg font-semibold text-white tracking-tight"
             >
-              {SHOWROOM_INFO.brandName}
+              <BrandLogo size="md" ring="dark" />
+              <span>{SHOWROOM_INFO.brandName}</span>
             </a>
             <p className="mt-3 text-sm text-neutral-400 max-w-sm leading-relaxed">
               {tFooter.tagline}
@@ -101,7 +104,21 @@ export function Footer({ lang }: FooterProps) {
           <p>
             © {new Date().getFullYear()} {tFooter.rights}
           </p>
-          <p className="font-mono">{SHOWROOM_INFO.facebookHandle}</p>
+
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={onReplayIntro}
+              className="inline-flex items-center gap-1.5 text-neutral-400 hover:text-white transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>{lang === 'bn' ? 'ব্র্যান্ড ইন্ট্রো আবার দেখুন' : 'Replay Intro'}</span>
+            </button>
+            <span aria-hidden="true" className="text-white/15">
+              ·
+            </span>
+            <p className="font-mono">{SHOWROOM_INFO.facebookHandle}</p>
+          </div>
         </div>
       </div>
     </footer>
