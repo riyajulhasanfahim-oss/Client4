@@ -1,0 +1,6 @@
+{
+  "name": "Classic Autos BD",
+  "description": "Classic Autos BD — Verified Japanese reconditioned & luxury car showroom at 33 Jahurul Islam Avenue, Aftabnagar, Dhaka. Explore auction-grade inventory, financing, and direct Japan pre-orders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
