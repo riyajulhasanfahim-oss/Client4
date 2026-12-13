@@ -65,6 +65,9 @@ export function Hero({
             src={SHOWROOM_INFO.heroImage}
             alt="Classic Autos BD luxury automotive showroom floor with parked vehicles"
             referrerPolicy="no-referrer"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
             onError={() => setBgError(true)}
             className="absolute inset-0 w-full h-full object-cover object-center opacity-55 sm:opacity-65"
           />
@@ -215,16 +218,19 @@ export function Hero({
                     aria-label={`Inspect ${activeCar.year} ${activeCar.make} ${activeCar.model}`}
                     className="sm:col-span-7 relative aspect-[16/10] sm:aspect-[4/3] w-full bg-[#1C2027] overflow-hidden text-left group"
                   >
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence initial={false} mode="wait">
                       <motion.img
                         key={activeCar.id}
                         src={activeCar.image}
                         alt={activeCar.imageAlt}
                         referrerPolicy="no-referrer"
-                        initial={{ opacity: 0, scale: 1.03 }}
+                        loading="eager"
+                        decoding="sync"
+                        fetchPriority="high"
+                        initial={{ opacity: 0, scale: 1.02 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.99 }}
-                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                         className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
                       />
                     </AnimatePresence>
@@ -311,6 +317,8 @@ export function Hero({
                             alt=""
                             aria-hidden="true"
                             referrerPolicy="no-referrer"
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            decoding="async"
                             className="w-11 h-8 rounded-md object-cover shrink-0 bg-[#1C2027]"
                           />
                           <div className="min-w-0">

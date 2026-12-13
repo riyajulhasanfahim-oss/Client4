@@ -221,6 +221,8 @@ export function InventorySection({
                         src={car.image}
                         alt={car.imageAlt}
                         referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [car.id]: true }))
                         }

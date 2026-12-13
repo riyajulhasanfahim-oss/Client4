@@ -28,7 +28,7 @@ export function BrandIntroSplash({
 
     const timer = window.setTimeout(() => {
       onFinish();
-    }, 2050);
+    }, 1350);
 
     return () => window.clearTimeout(timer);
   }, [visible, onFinish]);
@@ -92,7 +92,7 @@ export function BrandIntroSplash({
                   strokeDasharray={2 * Math.PI * 66}
                   initial={{ strokeDashoffset: 2 * Math.PI * 66 }}
                   animate={{ strokeDashoffset: 0 }}
-                  transition={{ duration: 1.45, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
                 />
               </svg>
 
@@ -127,7 +127,7 @@ export function BrandIntroSplash({
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 1.85, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
                 style={{ transformOrigin: 'left' }}
                 className="h-full bg-[#9E1B24]"
               />
